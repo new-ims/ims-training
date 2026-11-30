@@ -30,7 +30,8 @@ export class FieldWrapper<T> {
 
 
   constructor() {
-    const state = this.fieldState();
-    const v = state.metadata(MIN_WORDS);
+    // TEMP (diagnosis): disabled constructor-time read
+    // const state = this.fieldState();
+    // const v = state.metadata(MIN_WORDS);
   }
 }
