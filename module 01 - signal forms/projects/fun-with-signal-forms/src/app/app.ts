@@ -1,4 +1,5 @@
 import { Component, signal } from '@angular/core';
+import { Rating } from './components/rating/rating';
 import { EMPTY_PRCESS, SAMPLE_PROCESS } from './models/process.model';
 import {
   apply,
@@ -22,7 +23,7 @@ import { claimSchema } from './validators/claim.schema';
 
 @Component({
   selector: 'app-root',
-  imports: [JsonPipe, FormField, FormRoot],
+  imports: [JsonPipe, FormField, FormRoot, Rating],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
@@ -30,6 +31,9 @@ export class App {
   readonly data = signal(SAMPLE_PROCESS);
 
   readonly processForm = form(this.data, (path) => {
+    min(path.difficulty, 1, { message: 'Difficulty must be at least 1' });
+    max(path.difficulty, ctx => ctx.valueOf(path.type) === 'holiday' ? 10 : 5);
+
     disabled(path, {
       when: ctx => ctx.state.submitting()
     });

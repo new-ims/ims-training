@@ -34,6 +34,10 @@
       }
     }
   </div>
+  <div class="field">
+    <label>Difficulty</label>
+    <app-rating [formField]="processForm.difficulty"/>
+  </div>
   @if (!processForm.clerk().hidden()) {
     <div class="field">
       <label

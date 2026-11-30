@@ -1,0 +1,9 @@
+@for (star of stars(); track $index) {
+  <span (click)="value.set(star)">
+    @if (star < value()) {
+      &#9734;
+    } @else {
+      &#9733;
+    }
+  </span>
+}

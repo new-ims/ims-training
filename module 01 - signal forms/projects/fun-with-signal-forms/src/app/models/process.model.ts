@@ -16,6 +16,7 @@ export interface Claim {
 export interface Process {
     readonly key: string;
     readonly clerk: string;
+    readonly difficulty: number; // 1 represents very easy process, and 5 represents very hard process
     readonly type: ProcessType;
     readonly favoriteColors: readonly string[];
     readonly description: string;
@@ -29,6 +30,7 @@ export interface Process {
 export const EMPTY_PRCESS: Process = {
     clerk: 'john', 
     key: '', 
+    difficulty: 1,
     type: 'holiday',
     favoriteColors: [],
     description: '',
@@ -41,6 +43,7 @@ export const EMPTY_PRCESS: Process = {
 export const SAMPLE_PROCESS: Process =     {
   "clerk": "john",
   "key": "1234567890",
+  "difficulty": 3,
   "type": "holiday",
   "favoriteColors": [],
   "description": "this is more then enough to submit the form alreay please common",
