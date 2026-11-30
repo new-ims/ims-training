@@ -28,10 +28,4 @@ export class FieldWrapper<T> {
 
   readonly hints = computed(() => hints(this.fieldState()));
 
-
-  constructor() {
-    // TEMP (diagnosis): disabled constructor-time read
-    // const state = this.fieldState();
-    // const v = state.metadata(MIN_WORDS);
-  }
 }
