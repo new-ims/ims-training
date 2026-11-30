@@ -1,4 +1,5 @@
 import { Component, signal } from '@angular/core';
+import { copyable, label } from './validators/copyable';
 import { Rating } from './components/rating/rating';
 import { ClaimEdit } from './components/claim-edit/claim-edit';
 import { SAMPLE_PROCESS } from './models/process.model';
@@ -30,6 +31,7 @@ export class App {
   readonly data = signal(SAMPLE_PROCESS);
 
   readonly processForm = form(this.data, (path) => {
+    label(path.type, _ => 'Process Type');
     min(path.difficulty, 1, { message: 'Difficulty must be at least 1' });
     max(path.difficulty, ctx => ctx.valueOf(path.type) === 'holiday' ? 10 : 5);
 
@@ -53,6 +55,9 @@ export class App {
 
     minWords(path.description, (ctx) => (ctx.valueOf(path.type) === 'holiday' ? 10 : 8));
     minWords(path.summary, 5);
+
+    copyable(path.summary, _ => true);
+    copyable(path.description, ctx => !ctx.value().includes('secret'))
 
     apply(path.primaryClaim, claimSchema);
     apply(path.secondaryClaim, claimSchema);

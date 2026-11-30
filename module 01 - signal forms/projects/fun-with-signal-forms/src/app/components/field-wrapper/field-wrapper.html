@@ -1,8 +1,11 @@
 @if (!hidden()) {
   <label
-    >{{ label() }}
+    >{{ labelToDisplay() }}
     @if (required()) {
       <span class="required">*</span>
+    }
+    @if(copyable()) {
+      <button type="button" (click)="copyToClipboard()">⧉</button>
     }
   </label>
   <ng-content></ng-content>
