@@ -2,9 +2,10 @@ import { Component, input, model } from '@angular/core';
 import { FieldTree, form, FormField, FormValueControl } from '@angular/forms/signals';
 import { Claim } from '../../models/process.model';
 import { claimSchema } from '../../validators/claim.schema';
+import { FieldWrapper } from '../field-wrapper/field-wrapper';
 
 @Component({
-  imports: [FormField],
+  imports: [FormField, FieldWrapper],
   selector: 'app-claim-edit',
   styleUrl: './claim-edit.css',
   templateUrl: './claim-edit.html',

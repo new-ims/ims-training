@@ -1,175 +1,71 @@
 <form class="form" [formRoot]="processForm">
-  <div class="field">
-    <label
-      >Process Type
-      @if (processForm.type().required()) {
-        <span class="required">*</span>
-      }
-    </label>
+  <app-field-wrapper label="Process Type">
     <select [formField]="processForm.type">
       <option value="holiday">Holiday</option>
       <option value="sick-days">Sick</option>
     </select>
-    @if (processForm.type().touched()) {
-      @for (err of processForm.type().errors(); track err.kind) {
-        <div class="error">
-          {{ err.message }}
-        </div>
-      }
-    }
-  </div>
-  <div class="field">
-    <label
-      >Key
-      @if (processForm.key().required()) {
-        <span class="required">*</span>
-      }
-    </label>
+  </app-field-wrapper>
+
+  <app-field-wrapper label="Key">
     <input type="text" [formField]="processForm.key" />
-    @if (processForm.key().touched()) {
-      @for (err of processForm.key().errors(); track err.kind) {
-        <div class="error">
-          {{ err.message }}
-        </div>
-      }
-    }
-  </div>
-  <div class="field">
-    <label>Difficulty</label>
-    <app-rating [formField]="processForm.difficulty"/>
-  </div>
-  @if (!processForm.clerk().hidden()) {
-    <div class="field">
-      <label
-        >Clerk Name
-        @if (processForm.clerk().required()) {
-          <span class="required">*</span>
-        }
-      </label>
-      <input type="text" [formField]="processForm.clerk" />
-      @if (processForm.clerk().touched()) {
-        @for (err of processForm.clerk().errors(); track err.kind) {
-          <div class="error">
-            {{ err.message }}
-          </div>
-        }
-      }
-    </div>
-  }
-  <div class="field">
-    <label
-      >Description
-      @if (processForm.description().required()) {
-        <span class="required">*</span>
-      }
-    </label>
+  </app-field-wrapper>
+  <app-field-wrapper label="Difficulty">
+    <app-rating [formField]="processForm.difficulty" />
+  </app-field-wrapper>
+  <app-field-wrapper label="Clerk Name">
+    <input type="text" [formField]="processForm.clerk" />
+  </app-field-wrapper>
+  <app-field-wrapper label="Description">
     <textarea [formField]="processForm.description" rows="4"></textarea>
-    @if (processForm.description().touched()) {
-      @for (err of processForm.description().errors(); track err.kind) {
-        <div class="error">
-          {{ err.message }}
-        </div>
-      }
-    }
-  </div>
+  </app-field-wrapper>
 
-  <div class="field">
-    <label
-      >Summary
-      @if (processForm.summary().required()) {
-        <span class="required">*</span>
-      }
-    </label>
+  <app-field-wrapper label="Summary">
     <textarea [formField]="processForm.summary" rows="3"></textarea>
-    @if (processForm.summary().touched()) {
-      @for (err of processForm.summary().errors(); track err.kind) {
-        <div class="error">
-          {{ err.message }}
-        </div>
-      }
-    }
-  </div>
+  </app-field-wrapper>
 
-  <app-claim-edit caption="Primary Claim"
-    [formField]="processForm.primaryClaim"
-  />
-  
+  <app-claim-edit caption="Primary Claim" [formField]="processForm.primaryClaim" />
+
   <fieldset class="claim">
     <legend>Secondary Claim</legend>
-    <div class="field">
-      <label for="secondary-claim-num">
-        Claim Number
-        @if (processForm.secondaryClaim.claimNum().required()) {
-          <span class="required">*</span>
-        }
-      </label>
-      <input id="secondary-claim-num" type="number" [formField]="processForm.secondaryClaim.claimNum" />
-      @if (processForm.secondaryClaim.claimNum().touched()) {
-        @for (err of processForm.secondaryClaim.claimNum().errors(); track err.kind) {
-          <div class="error">{{ err.message }}</div>
-        }
-      }
-    </div>
-    <div class="field">
-      <label for="secondary-claim-description">
-        Description
-        @if (processForm.secondaryClaim.description().required()) {
-          <span class="required">*</span>
-        }
-      </label>
-      <textarea id="secondary-claim-description" [formField]="processForm.secondaryClaim.description" rows="4"></textarea>
-      @if (processForm.secondaryClaim.description().touched()) {
-        @for (err of processForm.secondaryClaim.description().errors(); track err.kind) {
-          <div class="error">{{ err.message }}</div>
-        }
-      }
-    </div>
-    <div class="field">
-      <label for="secondary-claim-summary">
-        Summary
-        @if (processForm.secondaryClaim.summary().required()) {
-          <span class="required">*</span>
-        }
-      </label>
-      <textarea id="secondary-claim-summary" [formField]="processForm.secondaryClaim.summary" rows="3"></textarea>
-      @if (processForm.secondaryClaim.summary().touched()) {
-        @for (err of processForm.secondaryClaim.summary().errors(); track err.kind) {
-          <div class="error">{{ err.message }}</div>
-        }
-      }
-    </div>
-    <div class="field">
-      <label for="secondary-claim-start">
-        Start Date
-        @if (processForm.secondaryClaim.startDate().required()) {
-          <span class="required">*</span>
-        }
-      </label>
-      <input id="secondary-claim-start" type="date" [formField]="processForm.secondaryClaim.startDate" />
-      @if (processForm.secondaryClaim.startDate().touched()) {
-        @for (err of processForm.secondaryClaim.startDate().errors(); track err.kind) {
-          <div class="error">{{ err.message }}</div>
-        }
-      }
-    </div>
-    <div class="field">
-      <label for="secondary-claim-end">
-        End Date
-        @if (processForm.secondaryClaim.endDate().required()) {
-          <span class="required">*</span>
-        }
-      </label>
-      <input id="secondary-claim-end" type="date" [formField]="processForm.secondaryClaim.endDate" />
-      @if (processForm.secondaryClaim.endDate().touched()) {
-        @for (err of processForm.secondaryClaim.endDate().errors(); track err.kind) {
-          <div class="error">{{ err.message }}</div>
-        }
-      }
-    </div>
+    <app-field-wrapper label="Claim Number">
+      <input
+        id="secondary-claim-num"
+        type="number"
+        [formField]="processForm.secondaryClaim.claimNum"
+      />
+    </app-field-wrapper>
+    <app-field-wrapper label="Description">
+      <textarea
+        id="secondary-claim-description"
+        [formField]="processForm.secondaryClaim.description"
+        rows="4"
+      ></textarea>
+    </app-field-wrapper>
+    <app-field-wrapper label="Summary">
+      <textarea
+        id="secondary-claim-summary"
+        [formField]="processForm.secondaryClaim.summary"
+        rows="3"
+      ></textarea>
+    </app-field-wrapper>
+    <app-field-wrapper label="Start Date">
+      <input
+        id="secondary-claim-start"
+        type="date"
+        [formField]="processForm.secondaryClaim.startDate"
+      />
+    </app-field-wrapper>
+    <app-field-wrapper label="End Date">
+      <input
+        id="secondary-claim-end"
+        type="date"
+        [formField]="processForm.secondaryClaim.endDate"
+      />
+    </app-field-wrapper>
   </fieldset>
 
   <button type="submit">
-    @if(processForm().submitting()) {
+    @if (processForm().submitting()) {
       Submitting...
     } @else {
       Go

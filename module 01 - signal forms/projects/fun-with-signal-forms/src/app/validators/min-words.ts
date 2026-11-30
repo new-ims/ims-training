@@ -1,6 +1,11 @@
-import { LogicFn, SchemaPath, validate } from '@angular/forms/signals';
+import { createMetadataKey, LogicFn, metadata, SchemaPath, validate } from '@angular/forms/signals';
+
+export const MIN_WORDS = createMetadataKey<number>();
+
 
 export function minWords(path: SchemaPath<string>, min: number | LogicFn<string, number>) {
+
+  metadata(path, MIN_WORDS, ctx => typeof min === 'function' ? min(ctx) : min);
   validate(path, (ctx) => {
     const val = ctx.value();
     const threshold = typeof min === 'function' ? min(ctx) : min;

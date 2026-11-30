@@ -1,0 +1,22 @@
+@if (!hidden()) {
+  <label
+    >{{ label() }}
+    @if (required()) {
+      <span class="required">*</span>
+    }
+  </label>
+  <ng-content></ng-content>
+  <div class="hints">
+    @for(hint of hints(); track $index) {
+        <div class="hint">{{hint}}</div>
+    }
+  </div>
+
+  @if (touched() && invalid()) {
+    @for (err of errors(); track err.kind) {
+      <div class="error">
+        {{ err.message }}
+      </div>
+    }
+  }
+}

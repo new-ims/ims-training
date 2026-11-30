@@ -18,10 +18,11 @@ import {
 import { JsonPipe } from '@angular/common';
 import { minWords } from './validators/min-words';
 import { claimSchema } from './validators/claim.schema';
+import { FieldWrapper } from './components/field-wrapper/field-wrapper';
 
 @Component({
   selector: 'app-root',
-  imports: [JsonPipe, FormField, FormRoot, Rating, ClaimEdit], 
+  imports: [JsonPipe, FormField, FormRoot, Rating, ClaimEdit, FieldWrapper], 
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

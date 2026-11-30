@@ -1,0 +1,5 @@
+.hint {
+    font-size: 0.875rem;
+    color: #6b7280; /* Tailwind's gray-500 */
+    margin-top: 0.25rem; /* 4px */
+}
