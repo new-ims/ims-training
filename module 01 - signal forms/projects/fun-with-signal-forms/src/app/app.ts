@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { Rating } from './components/rating/rating';
-import { EMPTY_PRCESS, SAMPLE_PROCESS } from './models/process.model';
+import { ClaimEdit } from './components/claim-edit/claim-edit';
+import { SAMPLE_PROCESS } from './models/process.model';
 import {
   apply,
   applyEach,
@@ -12,10 +13,7 @@ import {
   max,
   min,
   minLength,
-  readonly,
   required,
-  validate,
-  validateTree,
 } from '@angular/forms/signals';
 import { JsonPipe } from '@angular/common';
 import { minWords } from './validators/min-words';
@@ -23,7 +21,7 @@ import { claimSchema } from './validators/claim.schema';
 
 @Component({
   selector: 'app-root',
-  imports: [JsonPipe, FormField, FormRoot, Rating],
+  imports: [JsonPipe, FormField, FormRoot, Rating, ClaimEdit], 
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

@@ -1,0 +1,74 @@
+  @let claimForm = formField();
+  <fieldset class="claim">
+    <legend>{{caption()}}</legend>
+    <div class="field">
+      <label for="primary-claim-num">
+        Claim Number
+        @if (claimForm.claimNum().required()) {
+          <span class="required">*</span>
+        }
+      </label>
+      <input id="primary-claim-num" type="number" [formField]="claimForm.claimNum" />
+      @if (claimForm.claimNum().touched()) {
+        @for (err of claimForm.claimNum().errors(); track err.kind) {
+          <div class="error">{{ err.message }}</div>
+        }
+      }
+    </div>
+    <div class="field">
+      <label for="primary-claim-description">
+        Description
+        @if (claimForm.description().required()) {
+          <span class="required">*</span>
+        }
+      </label>
+      <textarea id="primary-claim-description" [formField]="claimForm.description" rows="4"></textarea>
+      @if (claimForm.description().touched()) {
+        @for (err of claimForm.description().errors(); track err.kind) {
+          <div class="error">{{ err.message }}</div>
+        }
+      }
+    </div>
+    <div class="field">
+      <label for="primary-claim-summary">
+        Summary
+        @if (claimForm.summary().required()) {
+          <span class="required">*</span>
+        }
+      </label>
+      <textarea id="primary-claim-summary" [formField]="claimForm.summary" rows="3"></textarea>
+      @if (claimForm.summary().touched()) {
+        @for (err of claimForm.summary().errors(); track err.kind) {
+          <div class="error">{{ err.message }}</div>
+        }
+      }
+    </div>
+    <div class="field">
+      <label for="primary-claim-start">
+        Start Date
+        @if (claimForm.startDate().required()) {
+          <span class="required">*</span>
+        }
+      </label>
+      <input id="primary-claim-start" type="date" [formField]="claimForm.startDate" />
+      @if (claimForm.startDate().touched()) {
+        @for (err of claimForm.startDate().errors(); track err.kind) {
+          <div class="error">{{ err.message }}</div>
+        }
+      }
+    </div>
+    <div class="field">
+      <label for="primary-claim-end">
+        End Date
+        @if (claimForm.endDate().required()) {
+          <span class="required">*</span>
+        }
+      </label>
+      <input id="primary-claim-end" type="date" [formField]="claimForm.endDate" />
+      @if (claimForm.endDate().touched()) {
+        @for (err of claimForm.endDate().errors(); track err.kind) {
+          <div class="error">{{ err.message }}</div>
+        }
+      }
+    </div>
+  </fieldset>
